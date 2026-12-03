@@ -63,7 +63,7 @@
         @if ($card['cards_label'])
             <p class="mt-1 text-right text-xs text-[var(--muted)]">{{ $card['cards_label'] }}</p>
         @endif
-        <ol class="mt-4 grid grid-cols-4 gap-3" aria-label="Sellos: {{ $card['visits_label'] }}">
+        <ol class="mt-4 grid grid-cols-3 gap-3" aria-label="Sellos: {{ $card['visits_label'] }}">
             @foreach ($card['stamps'] as $stamp)
                 <li class="flex flex-col items-center gap-1">
                     <span @class([

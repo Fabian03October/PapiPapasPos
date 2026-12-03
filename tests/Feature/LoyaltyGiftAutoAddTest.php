@@ -18,7 +18,7 @@ use Tests\TestCase;
 
 /**
  * Regresión pedida por el dueño: antes, si el cajero decía "sí" al premio
- * de fidelidad de "producto gratis" (visita 8) pero se le olvidaba agregar
+ * de fidelidad de "producto gratis" (visita 9) pero se le olvidaba agregar
  * a mano ese producto al carrito, el descuento se quedaba en $0 y el
  * cliente no se llevaba su premio ni aparecía en el ticket - sin que nadie
  * se diera cuenta. Ahora el sistema lo agrega solo.
@@ -72,7 +72,7 @@ class LoyaltyGiftAutoAddTest extends TestCase
             'gift_description' => 'Agua gratis',
         ]);
 
-        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 7]);
+        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 8]);
 
         // El cajero solo puso la salchipapa - el agua (premio) NO va en el carrito.
         $response = $this->actingAs($user)->postJson('/venta/cobrar', [
@@ -109,7 +109,7 @@ class LoyaltyGiftAutoAddTest extends TestCase
             'gift_description' => 'Agua gratis',
         ]);
 
-        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 7]);
+        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 8]);
 
         $response = $this->actingAs($user)->postJson('/venta/cobrar', [
             'items' => [
@@ -142,7 +142,7 @@ class LoyaltyGiftAutoAddTest extends TestCase
             'gift_description' => 'Agua gratis',
         ]);
 
-        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 7]);
+        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 8]);
 
         $response = $this->actingAs($user)->postJson('/venta/cobrar', [
             'items' => [['product_id' => $product->id, 'qty' => 1]],
@@ -174,7 +174,7 @@ class LoyaltyGiftAutoAddTest extends TestCase
             'gift_description' => 'Agua gratis',
         ]);
 
-        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 7]);
+        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 8]);
 
         $response = $this->actingAs($user)->postJson('/venta/cobrar', [
             'items' => [['product_id' => $product->id, 'qty' => 1]],
@@ -201,7 +201,7 @@ class LoyaltyGiftAutoAddTest extends TestCase
             'gift_description' => 'Agua gratis',
         ]);
 
-        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 7]);
+        $customer = Customer::create(['name' => 'Ana', 'phone' => '5511112222', 'current_level' => 1, 'current_visits' => 8]);
 
         $response = $this->actingAs($user)->postJson('/venta/promociones/preview', [
             'items' => [['product_id' => $product->id, 'qty' => 1]],

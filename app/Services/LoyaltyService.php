@@ -17,7 +17,7 @@ class LoyaltyService
 {
     public const VISITS_FOR_DISCOUNT = 4;
 
-    public const VISITS_FOR_GIFT = 8;
+    public const VISITS_FOR_GIFT = 9;
 
     public const PENDING_REWARD_DAYS = 7;
 
@@ -173,7 +173,7 @@ class LoyaltyService
     }
 
     /**
-     * Tarjeta llena (visita 8): se repite el nivel las veces que diga ese
+     * Tarjeta llena (visita 9): se repite el nivel las veces que diga ese
      * nivel ("veces que se llena la tarjeta para subir"); al cumplirlas sube
      * al siguiente, y después del último regresa al primero (ciclo).
      *

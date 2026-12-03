@@ -16,7 +16,7 @@ class LoyaltyLevelForm
         return $schema
             ->components([
                 Section::make('Nivel')
-                    ->description('Todos los clientes pasan por estos niveles en el mismo orden. En la visita 4 se aplica el % de descuento; en la visita 8 se entrega el producto gratis y la tarjeta queda llena. Cuando llenan la tarjeta las veces que diga el nivel, suben al siguiente; después del último, regresan al primero.')
+                    ->description('Todos los clientes pasan por estos niveles en el mismo orden. En la visita 4 se aplica el % de descuento; en la visita 9 se entrega el producto gratis y la tarjeta queda llena. Cuando llenan la tarjeta las veces que diga el nivel, suben al siguiente; después del último, regresan al primero.')
                     ->columns(2)
                     ->schema([
                         TextInput::make('level_number')
@@ -52,7 +52,7 @@ class LoyaltyLevelForm
                             ->helperText('Así se le muestra al cajero/cliente.'),
 
                         Select::make('free_product_id')
-                            ->label('Producto gratis en la visita 8')
+                            ->label('Producto gratis en la visita 9')
                             ->options(fn () => Product::where('is_active', true)->pluck('name', 'id'))
                             ->searchable()
                             ->required(),

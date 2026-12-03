@@ -55,7 +55,7 @@ class AppleWalletTest extends TestCase
 
     public function test_el_pase_dice_lo_mismo_que_la_tarjeta_de_google(): void
     {
-        $customer = Customer::create(['name' => 'Ana López', 'phone' => '5520000001', 'current_visits' => 7]);
+        $customer = Customer::create(['name' => 'Ana López', 'phone' => '5520000001', 'current_visits' => 8]);
         $pass = $this->apple()->passFor($customer);
 
         $json = $this->apple()->passJson($customer, $pass);
@@ -63,7 +63,7 @@ class AppleWalletTest extends TestCase
         $this->assertSame(self::TYPE, $json['passTypeIdentifier']);
         $this->assertSame($customer->qr_code, $json['serialNumber']);
         $this->assertSame($customer->qr_code, $json['barcodes'][0]['message']); // lo que escanea la caja
-        $this->assertSame('7 de 8', $json['storeCard']['headerFields'][0]['value']);
+        $this->assertSame('8 de 9', $json['storeCard']['headerFields'][0]['value']);
         $this->assertStringContainsString('falta 1 visita', $json['storeCard']['secondaryFields'][0]['value']);
         $this->assertSame('Ana López', $json['storeCard']['primaryFields'][0]['value']);
         $this->assertFalse($json['voided']);

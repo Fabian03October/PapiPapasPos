@@ -28,7 +28,7 @@ class LoyaltyLevelsTable
                     ->description(fn (LoyaltyLevel $record) => $record->discount_percent.'%')
                     ->placeholder('Sin descripción'),
                 TextColumn::make('gift_description')
-                    ->label('Regalo (visita 8)')
+                    ->label('Regalo (visita 9)')
                     ->description(fn (LoyaltyLevel $record) => $record->freeProduct?->name)
                     ->placeholder('Sin descripción'),
                 IconColumn::make('is_active')

@@ -84,9 +84,9 @@ class CustomerPortalTest extends TestCase
             ->assertJsonPath('name', 'Ana')
             ->assertJsonPath('qr', $customer->qr_code)
             ->assertJsonPath('visits', 2)
-            ->assertJsonCount(8, 'stamps')
+            ->assertJsonCount(9, 'stamps')
             ->assertJsonPath('stamps.3.reward', 'discount')
-            ->assertJsonPath('stamps.7.reward', 'gift')
+            ->assertJsonPath('stamps.8.reward', 'gift')
             ->assertJsonStructure(['next_reward', 'pending_reward', 'promotions', 'generated_at']);
     }
 

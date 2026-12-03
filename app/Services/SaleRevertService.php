@@ -204,7 +204,7 @@ class SaleRevertService
         if ($customer->current_visits > 0) {
             $customer->update(['current_visits' => $customer->current_visits - 1]);
         } elseif ($earned && $earned->type === 'gift') {
-            // Esa visita llenó la tarjeta (visita 8): se regresa a 7 visitas y
+            // Esa visita llenó la tarjeta (visita 9): se regresa a 8 visitas y
             // se deshace lo que provocó. Si se quedó en el mismo nivel (lo
             // estaba repitiendo), una tarjeta llena menos; si subió (o regresó
             // al primero), vuelve al nivel donde la llenó, a una de subir.

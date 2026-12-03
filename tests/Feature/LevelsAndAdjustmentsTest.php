@@ -49,7 +49,7 @@ class LevelsAndAdjustmentsTest extends TestCase
 
     private function llenarTarjeta(Customer $customer): void
     {
-        Customer::whereKey($customer->id)->update(['current_visits' => 7]);
+        Customer::whereKey($customer->id)->update(['current_visits' => 8]);
         $this->travel(1)->days(); // un sello al día
         $this->actingAs($this->manager)->postJson('/venta/cobrar', [
             'items' => [['product_id' => $this->papas->id, 'qty' => 1]], 'payment_method' => 'efectivo', 'customer_id' => $customer->id,
@@ -79,7 +79,7 @@ class LevelsAndAdjustmentsTest extends TestCase
 
         app(SaleRevertService::class)->revert(Sale::latest('id')->first(), $this->manager, 'Error de captura');
 
-        $this->assertSame([1, 7, 1], [$chuy->fresh()->current_level, $chuy->fresh()->current_visits, $chuy->fresh()->cards_completed]);
+        $this->assertSame([1, 8, 1], [$chuy->fresh()->current_level, $chuy->fresh()->current_visits, $chuy->fresh()->cards_completed]);
     }
 
     public function test_la_tarjeta_dice_cuantas_lleva_cuando_el_nivel_se_repite(): void
@@ -115,7 +115,7 @@ class LevelsAndAdjustmentsTest extends TestCase
         $service = app(LoyaltyService::class);
 
         foreach ([
-            fn () => $service->adjust($chuy, $this->manager, 1, 8, 0, 'x'),   // 8 sellos: ya sería tarjeta llena
+            fn () => $service->adjust($chuy, $this->manager, 1, 9, 0, 'x'),   // 9 sellos: ya sería tarjeta llena
             fn () => $service->adjust($chuy, $this->manager, 1, 3, 2, 'x'),   // nivel 1 se llena 2 veces: máximo 1
             fn () => $service->adjust($chuy, $this->manager, 9, 3, 0, 'x'),   // no existe
             fn () => $service->adjust($chuy, $this->manager, 1, 3, 0, '  '),  // sin motivo

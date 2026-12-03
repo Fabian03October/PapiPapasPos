@@ -98,7 +98,7 @@ class GoogleWalletSyncTest extends TestCase
         $modules = collect($payload['textModulesData'])->keyBy('id');
 
         $this->assertSame('ACTIVE', $payload['state']);
-        $this->assertSame('3 de 8', $payload['loyaltyPoints']['balance']['string']);
+        $this->assertSame('3 de 9', $payload['loyaltyPoints']['balance']['string']);
         $this->assertStringContainsString('falta 1 visita', $modules['next_reward']['body']);
         $this->assertStringContainsString('10.00% de descuento · vence el', $modules['pending_reward']['body']);
         $this->assertMatchesRegularExpression('/^[a-z]+ \d{4}$/u', $modules['member_since']['body']); // "octubre 2026"

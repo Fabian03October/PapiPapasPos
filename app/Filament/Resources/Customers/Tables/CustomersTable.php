@@ -52,7 +52,7 @@ class CustomersTable
                     ->sortable(),
                 TextColumn::make('current_visits')
                     ->label('Progreso')
-                    ->formatStateUsing(fn (int $state) => "{$state} / 8 visitas")
+                    ->formatStateUsing(fn (int $state) => "{$state} / ".LoyaltyService::VISITS_FOR_GIFT." visitas")
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->label('Cliente desde')

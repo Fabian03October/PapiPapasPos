@@ -92,7 +92,7 @@ class CardDesignPage extends Page
                             TextInput::make('discount_icon')->label('Casilla del descuento')->placeholder('%')
                                 ->helperText('La 4ª visita.')->maxLength(16)->live(debounce: 400),
                             TextInput::make('gift_icon')->label('Casilla del regalo')->placeholder('🎁')
-                                ->helperText('La 8ª visita.')->maxLength(16)->live(debounce: 400),
+                                ->helperText('La 9ª visita.')->maxLength(16)->live(debounce: 400),
                             FileUpload::make('stamp_image_path')->label('O una imagen propia para el sello')
                                 ->helperText('PNG cuadrado con fondo transparente (ej. 200×200). Si subes una, se usa en lugar del emoji.')
                                 ->disk('public')->directory('mi-tarjeta')->visibility('public')->maxSize(1024)
