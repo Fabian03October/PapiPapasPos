@@ -25,6 +25,9 @@ class CategoriesTable
                 IconColumn::make('gives_stamp')
                     ->label('Da sello')
                     ->boolean(),
+                IconColumn::make('goes_to_kitchen')
+                    ->label('Comanda')
+                    ->boolean(),
                 IconColumn::make('is_active')
                     ->boolean(),
                 TextColumn::make('created_at')

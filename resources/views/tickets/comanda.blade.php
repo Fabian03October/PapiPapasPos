@@ -25,8 +25,7 @@
 
     <div class="line"></div>
 
-    @foreach ($sale->items as $item)
-        @continue($item->cancelled_at)
+    @foreach ($sale->kitchenItems() as $item)
         <p class="item">{{ $item->qty }}x {{ $item->product->name }}{{ $item->variant ? ' (' . $item->variant->name . ')' : '' }}</p>
         {{-- En el orden del negocio: presentación, extras, Queso, Mayonesa... (ver SaleItem::orderedModifiers) --}}
         @foreach ($item->orderedModifiers() as $saleItemModifier)

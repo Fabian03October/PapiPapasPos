@@ -117,6 +117,11 @@ class ThermalTicketBuilder
         $sale->loadMissing(['items.product', 'items.variant', 'items.modifiers.modifier.group', 'customer', 'correctsSale']);
         $this->lines = [];
 
+        // Solo refrescos: no hay nada que preparar, no sale comanda.
+        if ($sale->kitchenItems()->isEmpty()) {
+            return [];
+        }
+
         $this->text('COMANDA', 'center', bold: true, size: 'big');
         $this->text('#'.$sale->folio, 'center', bold: true, size: 'big');
         if ($sale->correctsSale) {
@@ -128,11 +133,7 @@ class ThermalTicketBuilder
         $this->text($sale->created_at->format('H:i'), 'center');
         $this->separator();
 
-        foreach ($sale->items as $item) {
-            if ($item->cancelled_at) {
-                continue;
-            }
-
+        foreach ($sale->kitchenItems() as $item) {
             $this->text(
                 $item->qty.'x '.$item->product->name.($item->variant ? ' ('.$item->variant->name.')' : ''),
                 bold: true,

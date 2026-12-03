@@ -634,7 +634,7 @@
         const data = await res.json();
 
         const docs = [];
-        if (comanda) docs.push(data.comanda);
+        if (comanda && data.comanda.length) docs.push(data.comanda); // solo refrescos: sin comanda
         if (ticket) docs.push(data.ticket);
 
         for (let i = 0; i < docs.length; i++) {

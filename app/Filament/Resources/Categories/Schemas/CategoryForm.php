@@ -26,6 +26,10 @@ class CategoryForm
                     ->label('Da sello de la tarjeta')
                     ->helperText('La venta suma sello solo si trae algo de una categoría con esto encendido (ej. Papas, Órdenes; no Bebidas).')
                     ->default(true),
+                Toggle::make('goes_to_kitchen')
+                    ->label('Va en la comanda')
+                    ->helperText('Apágalo en lo que no prepara cocina (ej. Bebidas): no sale en la comanda, y si la venta solo trae eso, no se imprime comanda.')
+                    ->default(true),
             ]);
     }
 }

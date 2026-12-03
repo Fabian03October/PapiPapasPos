@@ -60,6 +60,14 @@ class Sale extends Model
         return $this->hasMany(SaleItem::class);
     }
 
+    /** Lo que va a cocina: sin cancelados ni categorías apagadas en "Va en la comanda" (Bebidas). */
+    public function kitchenItems()
+    {
+        $this->loadMissing('items.product.category');
+
+        return $this->items->filter(fn ($item) => ! $item->cancelled_at && ($item->product->category?->goes_to_kitchen ?? true));
+    }
+
     public function customer()
     {
         return $this->belongsTo(Customer::class);

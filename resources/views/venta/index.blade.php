@@ -508,7 +508,20 @@
                 : '🏷 Descuento o cortesía a toda la venta';
         }
 
+        // El carrito se guarda en la pestaña: ir a "Cliente" recarga la página
+        // y antes se perdía la orden. Sin el regalo que agregó el sistema.
+        const CART_KEY = 'papispapas_carrito';
+        function saveCart() {
+            try {
+                sessionStorage.setItem(CART_KEY, JSON.stringify({
+                    cart: cart.filter(item => item.cartId !== autoGiftCartId),
+                    saleDiscount, dayPass, correctsSaleId,
+                }));
+            } catch (e) {}
+        }
+
         function renderCart() {
+            saveCart();
             if (cart.length === 0) {
                 cartEmpty.classList.remove('hidden');
                 cartEmpty.classList.add('flex');
@@ -1726,6 +1739,18 @@
                 customerError.classList.remove('hidden');
             });
         });
+
+        // La orden que ya estaba en el carrito (ej. regresando de escoger al cliente).
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(CART_KEY) || 'null');
+            if (saved && saved.cart.length) {
+                cart = saved.cart;
+                cartItemIdCounter = Math.max(...cart.map(item => item.cartId)) + 1;
+                saleDiscount = saved.saleDiscount;
+                dayPass = saved.dayPass;
+                correctsSaleId = saved.correctsSaleId;
+            }
+        } catch (e) {}
 
         // Si se deshizo desde "Ventas del turno", la orden llega aquí.
         try {

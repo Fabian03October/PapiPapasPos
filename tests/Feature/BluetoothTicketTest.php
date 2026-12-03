@@ -113,4 +113,29 @@ class BluetoothTicketTest extends TestCase
             ->assertOk()
             ->assertSee('Prueba de impresora Bluetooth');
     }
+
+    public function test_la_comanda_no_lleva_bebidas_y_solo_refrescos_no_imprime_comanda(): void
+    {
+        $sale = $this->sale();
+        $bebidas = Category::create(['name' => 'Bebidas', 'sort_order' => 2, 'is_active' => true, 'goes_to_kitchen' => false]);
+        $boing = Product::create(['category_id' => $bebidas->id, 'name' => 'Boing', 'base_price' => 28, 'is_active' => true]);
+        SaleItem::create(['sale_id' => $sale->id, 'product_id' => $boing->id, 'qty' => 1, 'unit_price' => 28, 'line_total' => 28]);
+
+        $texts = array_column((new ThermalTicketBuilder)->forKitchen($sale->fresh()), 'text');
+        $this->assertTrue(collect($texts)->contains(fn ($t) => str_starts_with($t, '2x Salchipapas')));
+        $this->assertNotContains('1x Boing', $texts);
+        // En el ticket del cliente sí va (se cobra).
+        $this->assertTrue(collect((new ThermalTicketBuilder)->forSale($sale->fresh()))->contains(fn ($l) => str_contains($l['text'], 'Boing')));
+
+        // Venta de puro refresco: sin comanda.
+        $soloRefresco = Sale::create([
+            'folio' => '0043', 'user_id' => $this->cajero->id, 'cash_session_id' => $sale->cash_session_id, 'status' => 'pagada',
+            'subtotal' => 28, 'discount' => 0, 'manual_discount' => 0, 'total' => 28, 'payment_method' => 'efectivo',
+        ]);
+        SaleItem::create(['sale_id' => $soloRefresco->id, 'product_id' => $boing->id, 'qty' => 1, 'unit_price' => 28, 'line_total' => 28]);
+
+        $this->assertSame([], (new ThermalTicketBuilder)->forKitchen($soloRefresco));
+        $this->actingAs($this->cajero)->get("/venta/{$soloRefresco->id}/comanda")->assertNoContent();
+        $this->actingAs($this->cajero)->getJson("/venta/{$soloRefresco->id}/impresion-bluetooth")->assertJsonPath('comanda', []);
+    }
 }

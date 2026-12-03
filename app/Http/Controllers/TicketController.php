@@ -20,6 +20,11 @@ class TicketController extends Controller
     {
         $sale->loadMissing(['items.product', 'items.variant', 'items.modifiers.modifier.group']);
 
+        // Solo refrescos: página vacía, no se manda nada a la impresora.
+        if ($sale->kitchenItems()->isEmpty()) {
+            return response()->noContent();
+        }
+
         return view('tickets.comanda', compact('sale'));
     }
 
